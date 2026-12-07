@@ -1,6 +1,7 @@
 
 import express from "express";
 import cors from "cors";
+import profileRoutes from "./modules/profile/profile.routes.js";
 
 const app = express();
 
@@ -15,5 +16,7 @@ app.get("/", (req, res) => {
     message: "Reparo Backend API is running!",
   });
 });
+
+app.use("/profile", profileRoutes);
 
 export default app;
