@@ -2,7 +2,7 @@
 import { getDB } from "../../config/database.js";
 
 export const getUserProfile = async (email) => {
-  const userCollection = getDB().collection("users");
+  const userCollection = getDB().collection("user");
 
   const user = await userCollection.findOne(
     { email },
@@ -11,3 +11,17 @@ export const getUserProfile = async (email) => {
 
   return user;
 };
+
+
+
+export const updateUserProfile = async (email, updates) => {
+  const userCollection = getDB().collection("user");
+
+  const result = await userCollection.updateOne(
+    { email },
+    { $set: updates }
+  );
+
+  return result;
+};
+

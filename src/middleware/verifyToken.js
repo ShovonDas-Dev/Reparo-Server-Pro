@@ -1,4 +1,4 @@
-
+import "dotenv/config";
 import { createRemoteJWKSet, jwtVerify } from "jose";
 
 const AUTH_URL = process.env.AUTH_URL?.trim().replace(/\/+$/, "");
